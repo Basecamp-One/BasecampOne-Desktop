@@ -10,7 +10,8 @@ Basecamp One turns a rough terrain sculpt into detailed terrain on your own Wind
 
 ### 1. Open PowerShell
 
-Open **Windows PowerShell** from the Start menu.
+Open **Windows PowerShell** from the Start menu. Open it normally, not with **Run as administrator**; no step needs
+administrator rights.
 
 <!-- screenshot: docs/images/1-open-powershell.png (Start menu with PowerShell highlighted) -->
 
