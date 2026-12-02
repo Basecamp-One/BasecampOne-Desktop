@@ -4,14 +4,24 @@
 
 Basecamp One turns a rough terrain sculpt into detailed terrain on your own Windows PC.
 
-**You need:** Windows 10 or 11 (64-bit), Edge or Chrome, and about 1 GB of free disk space. A DirectX 12 graphics card makes it faster.
+## Before you start
+
+> [!IMPORTANT]
+> - **Windows 10 or 11, 64-bit.** Other systems are not supported.
+> - **Microsoft Edge or Google Chrome.** The app opens in its own Edge or Chrome window. Edge is part of Windows,
+>   so usually nothing needs to be installed.
+> - **About 1 GB of free disk space.**
+> - **A DirectX 12 graphics card** makes terrain generation considerably faster. On a laptop, plug in the charger:
+>   on battery, Windows slows the graphics card down.
 
 ## Install
 
 ### 1. Open PowerShell
 
-Open **Windows PowerShell** from the Start menu. Open it normally, not with **Run as administrator**; no step needs
-administrator rights.
+Open **Windows PowerShell** from the Start menu.
+
+> [!WARNING]
+> Open it normally, **not** with **Run as administrator**. No step needs administrator rights.
 
 <!-- screenshot: docs/images/1-open-powershell.png (Start menu with PowerShell highlighted) -->
 
@@ -23,20 +33,21 @@ winget install -e --id Git.Git; winget install -e --id Python.Python.3.10 --arch
 
 Click **Yes** if Windows asks for permission. Wait until the `>` prompt comes back.
 
-**Then close PowerShell.** Git and Python only work in a PowerShell window opened after they were installed.
+> [!IMPORTANT]
+> **Close PowerShell now.** Git and Python only work in a PowerShell window opened after they were installed.
 
 <!-- screenshot: docs/images/2-install-tools.png (PowerShell after both installs finished) -->
 
 ### 3. Download Basecamp One
 
-Open a new PowerShell window (step 1), then paste:
+Open a **new** PowerShell window (as in step 1), then paste:
 
 ```powershell
 cd ([Environment]::GetFolderPath('Desktop')); git clone https://github.com/Basecamp-One/BasecampOne-Desktop.git; cd BasecampOne-Desktop; py -3.10-64 setup_alpha.py; explorer .
 ```
 
-This puts a **BasecampOne-Desktop** folder on your desktop and installs Basecamp One in it. It takes a few minutes.
-When it prints **Ready**, the folder opens.
+This puts a **BasecampOne-Desktop** folder on your desktop and installs Basecamp One in it. Setup shows its three
+steps and the download progress; it takes a few minutes. When it prints **Ready**, the folder opens.
 
 <!-- screenshot: docs/images/3-ready.png (PowerShell showing Ready, folder opening) -->
 
@@ -44,7 +55,7 @@ When it prints **Ready**, the folder opens.
 
 Double-click **Start Basecamp One** in that folder.
 
-To get a desktop shortcut, right-click **Start Basecamp One** and choose **Send to > Desktop (create shortcut)**. On Windows 11, choose **Show more options** first.
+For a shortcut on your desktop, double-click **Create desktop shortcut** in the same folder once.
 
 <!-- screenshot: docs/images/4-folder.png (the folder, Start Basecamp One highlighted) -->
 <!-- screenshot: docs/images/5-app.png (the app window) -->
@@ -55,13 +66,17 @@ Updates bring new features and fixes. Your library and settings are kept.
 
 1. Close Basecamp One.
 2. Double-click **Update Basecamp One** in the **BasecampOne-Desktop** folder (on your desktop, unless you moved it).
-   From a shortcut, right-click it and choose **Open file location**.
 3. When the window says **Basecamp One is up to date**, press any key and start the app as usual.
 
 ## If something goes wrong
 
-- **"git is not recognized" or "py is not recognized":** close PowerShell, open it again and repeat the step. If it still fails, repeat step 2.
+- **"git is not recognized" or "py is not recognized":** close PowerShell, open a new window and repeat the step. If it
+  still fails, repeat step 2.
+- **"Permission denied" when downloading:** close PowerShell, open it normally (not as administrator)
+  and repeat step 3.
 - **The download stopped halfway:** double-click **Start Basecamp One**. It finishes the installation before starting.
-- **The app window doesn't open:** open File Explorer, paste `%LOCALAPPDATA%\BasecampOne` into the address bar and press **Enter**. Send **runner.log** from that folder to the person helping you.
+- **Terrain generation is slow on a laptop:** plug in the charger.
+- **The app window doesn't open:** open File Explorer, paste `%LOCALAPPDATA%\BasecampOne` into the address bar and press
+  **Enter**. Send **runner.log** from that folder to the person helping you.
 
 Taking part in the research is optional. The consent screen in the app explains what each run shares and how to withdraw.

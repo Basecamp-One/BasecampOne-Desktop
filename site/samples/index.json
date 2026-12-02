@@ -1,0 +1,13 @@
+{
+  "format": "basecamp-one-samples",
+  "version": 1,
+  "samples": [
+    {
+      "id": "getting-started",
+      "file": "getting-started.json",
+      "title": "Getting started",
+      "description": "Build a sketch, inspect its roughness, erode the terrain and explore other landscape styles.",
+      "hidden": true
+    }
+  ]
+}

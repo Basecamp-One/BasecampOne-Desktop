@@ -1,0 +1,139 @@
+{
+  "format": "basecamp-one-layers",
+  "version": 1,
+  "title": "Getting started",
+  "description": "Build a sketch, inspect its roughness, erode the terrain and explore other landscape styles.",
+  "start": "flat",
+  "app": "Basecamp One",
+  "frame": {
+    "units": "m",
+    "axes": "x east, y south of the canvas top-left corner",
+    "extent": 768,
+    "spacing": 2,
+    "noiseOrigin": [
+      0,
+      0
+    ]
+  },
+  "sculpt": [
+    {
+      "ref": "sculpt-1",
+      "kind": "filter",
+      "name": "Noise",
+      "blend": "add",
+      "visible": true,
+      "type": "noise",
+      "algorithm": "noise-v1",
+      "params": {
+        "type": "ridged",
+        "amplitude": 250,
+        "wavelength": 500,
+        "octaves": 1,
+        "gain": 0.5,
+        "lacunarity": 2,
+        "stretch": 2,
+        "direction": 0,
+        "seed": 1
+      }
+    },
+    {
+      "ref": "sculpt-2",
+      "kind": "filter",
+      "name": "Blur",
+      "blend": "normal",
+      "visible": true,
+      "type": "blur",
+      "algorithm": "blur-v1",
+      "params": {
+        "radius": 6
+      }
+    }
+  ],
+  "roughness": [
+    {
+      "ref": "roughness-3",
+      "kind": "elevation",
+      "name": "Roughness",
+      "blend": "normal",
+      "visible": true,
+      "algorithm": "elevation-v1",
+      "params": {
+        "stops": [
+          {
+            "position": 0,
+            "value": 0
+          },
+          {
+            "position": 100,
+            "value": 1
+          }
+        ]
+      }
+    }
+  ],
+  "tutorial": [
+    {
+      "title": "Start with noise",
+      "visual": "noise",
+      "add": "sculpt-1",
+      "highlight": "add-sculpt",
+      "text": "Everything you sketch is a stack of layers in this column. Click + Add layer and choose Noise: it raises ridged terrain from a random pattern, a quick way to block out large forms."
+    },
+    {
+      "title": "Your first layer",
+      "layer": "sculpt-1",
+      "highlight": "layer-settings",
+      "text": "The bar above the view holds the selected layer’s settings: how far apart and how high the ridges are, their direction and their pattern. Change them any time; the sketch updates as you go."
+    },
+    {
+      "title": "Soften the sketch",
+      "visual": "blur",
+      "add": "sculpt-2",
+      "highlight": "add-sculpt",
+      "text": "Click + Add layer again and choose Blur. Blur smooths everything below it. The model reads only the broad shapes of your sketch and adds the fine detail itself, so a soft sketch leaves it room."
+    },
+    {
+      "title": "Rough peaks, smooth valleys",
+      "visual": "roughness-height",
+      "add": "roughness-3",
+      "highlight": "add-roughness",
+      "text": "The Roughness group says how rough the eroded ground should be. Click + Add layer and choose Height: high ground becomes rough and rocky, low ground smooth."
+    },
+    {
+      "title": "Inspect the Height filter",
+      "layer": "roughness-3",
+      "highlight": "layer-settings",
+      "text": "Read height from left to right. The colour scale beside the graph runs from smooth green at the bottom to rough purple at the top. Drag a point up or down and watch the matching height on your sculpt change colour."
+    },
+    {
+      "title": "Erode",
+      "visual": "erode",
+      "waitFor": "erode",
+      "highlight": "erode",
+      "text": "Your sketch is ready. Press Erode: the model takes the sketch and the roughness and erodes them into detailed terrain. It takes a few seconds."
+    },
+    {
+      "title": "The result",
+      "highlight": "output-view",
+      "text": "This is your sketch with the erosion the model learned from real terrain: gullies, ridgelines and slopes. Drag to orbit, scroll to zoom; both views move together."
+    },
+    {
+      "title": "Amplify",
+      "visual": "amplify",
+      "highlight": "amplify",
+      "text": "Amplify scales how much relief the model adds: 1× is typical, 0.5× half of it, 2× double. The sliders apply to the next run: move one, then press Erode again."
+    },
+    {
+      "title": "Follow",
+      "visual": "follow",
+      "highlight": "follow",
+      "text": "Follow sets how closely the result keeps your sketch. Loosely keeps only the largest shapes and lets the model invent more; Closely keeps smaller ridges and valleys too."
+    },
+    {
+      "title": "Model library",
+      "visual": "model-site",
+      "highlight": "model-library",
+      "text": "Open Erode style to browse the model library. Each model learns its ridges, gullies and slopes from a particular landscape. Choose a style for your next run, or press Done to keep exploring. You can replay the tour from Help > Getting started."
+    }
+  ]
+}
