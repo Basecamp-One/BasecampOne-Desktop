@@ -80,3 +80,9 @@ Updates bring new features and fixes. Your library and settings are kept.
   **Enter**. Send **runner.log** from that folder to the person helping you.
 
 Taking part in the research is optional. The consent screen in the app explains what each run shares and how to withdraw.
+
+## License
+
+See [LICENSE.txt](LICENSE.txt): free to use, share and modify, also for commercial work; the app and the model may
+not be sold. Terrain you generate is yours. Third-party components keep their own licenses
+([site/THIRD-PARTY-NOTICES.txt](site/THIRD-PARTY-NOTICES.txt)).
