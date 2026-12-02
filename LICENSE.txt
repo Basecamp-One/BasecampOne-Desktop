@@ -1,0 +1,57 @@
+TerrainPaint License — No Sale of the App or Model
+
+Copyright (c) 2026 the TerrainPaint authors. All rights reserved except as
+expressly granted below.
+
+1. Scope
+
+This license covers the TerrainPaint application, its original code and assets,
+and the model files and weights distributed with it (the "Software and Model").
+It also covers copies and modified versions of those materials. Third-party
+components and generated terrain are addressed separately below.
+
+2. Permission to use and share
+
+You may use, copy, and modify the Software and Model to create terrain for
+personal or commercial projects. You may redistribute the Software and Model,
+including modified versions, free of charge, provided you retain this license,
+the copyright notices, and the applicable third-party notices. Clearly identify
+modified versions and do not imply endorsement by the TerrainPaint authors.
+
+3. No sale of the Software and Model
+
+Without prior written permission from the applicable TerrainPaint copyright
+holders, you may not sell, resell, rent, sublicense for a fee, or otherwise charge
+for the Software and Model, in whole or in part, including modified versions.
+You may not include them in a paid product or bundle, or charge for access to
+them through a hosted service, subscription, or other paid offering.
+
+This restriction applies to the Software and Model themselves. It does not
+prohibit using them in commercial work or charging for generated terrain.
+
+4. Generated terrain
+
+Terrain and other outputs you generate using the Software and Model are not
+covered by the no-sale restriction. You may use, modify, distribute, and sell
+your generated terrain, including in commercial games, films, assets, and
+client work, without payment or attribution to TerrainPaint. The TerrainPaint
+authors claim no ownership of your generated terrain under this license.
+This permission does not grant rights in inputs or other material owned by
+someone else.
+
+5. Third-party components
+
+Third-party libraries, fonts, and other components retain their own licenses.
+The restrictions above do not replace or limit permissions granted by those
+licenses. See THIRD-PARTY-NOTICES.txt in the distributed application and the
+license notices accompanying the relevant source components.
+
+6. Warranty and liability
+
+The Software and Model are provided "as is", without warranties of any kind,
+to the extent permitted by applicable law. To that same extent, the authors
+are not liable for claims, damages, or other liability arising from their use.
+
+Rights not expressly granted are reserved. Nothing in this license limits
+rights that cannot lawfully be restricted or permissions required by applicable
+hosting-platform terms.
