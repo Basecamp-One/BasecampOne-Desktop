@@ -32,12 +32,21 @@ def install_models():
         target = models / name
         if target.is_file() and sha256(target) == expected:
             continue
-        print(f"Downloading {name}...", flush=True)
         url = f"https://github.com/{REPO}/releases/download/{manifest['model_release']}/{name}"
         with tempfile.TemporaryDirectory(dir=models) as scratch:
-            with urllib.request.urlopen(url) as response, (Path(scratch) / name).open("wb") as out:
-                shutil.copyfileobj(response, out, 1024 * 1024)
             download = Path(scratch) / name
+            with urllib.request.urlopen(url) as response, download.open("wb") as out:
+                total = int(response.headers.get("Content-Length") or 0)
+                done = shown = 0
+                while chunk := response.read(1024 * 1024):
+                    out.write(chunk)
+                    done += len(chunk)
+                    percent = done * 100 // total if total else 0
+                    if percent >= shown + 5 or done == total:
+                        shown = percent
+                        print(f"\r  Downloading the terrain model {name}: {done >> 20} of {total >> 20} MB ({percent}%)",
+                              end="", flush=True)
+            print(flush=True)
             if sha256(download) != expected:
                 sys.exit(f"Checksum mismatch for {name}. Run setup again to retry.")
             download.replace(target)
@@ -48,10 +57,13 @@ def main():
         sys.exit("Use 64-bit Python 3.10 for Windows. Run: py -3.10-64 setup_alpha.py")
     venv = ROOT / ".venv"
     python = venv / "Scripts" / "python.exe"
+    print("Step 1 of 3: preparing a Python environment in the .venv folder...", flush=True)
     if not python.is_file():
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+    print("Step 2 of 3: installing the required packages (this can take a few minutes)...", flush=True)
     subprocess.run([str(python), "-m", "pip", "install", "-q", "--disable-pip-version-check", "--only-binary=:all:", "-r",
                     str(ROOT / "scripts" / "requirements.txt")], check=True)
+    print("Step 3 of 3: checking the terrain model...", flush=True)
     install_models()
     print("Ready. Double-click Start Basecamp One to launch the app.")
 
