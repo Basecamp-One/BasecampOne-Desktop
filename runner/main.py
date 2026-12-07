@@ -23,6 +23,7 @@ from pathlib import Path
 VERSION = "0.1.0-dev"
 PORT = 8781
 IDLE_SECONDS = 20          # after the last window closed (a reload reconnects well within this)
+START_SECONDS = 60         # after launch, for a first window that never connects (a slow machine opens it well within this)
 
 
 def app_dir():
@@ -107,13 +108,15 @@ def main():
     stop = loop.create_future()
     idle = {"timer": None}
 
-    def on_idle():
+    def on_idle(seconds=IDLE_SECONDS):
         if args.no_window:
             return
         def maybe_stop():
             if server.connection is None and not stop.done():
                 stop.set_result(None)
-        idle["timer"] = threading.Timer(IDLE_SECONDS, lambda: loop.call_soon_threadsafe(maybe_stop))
+        if idle["timer"]:                # only the newest countdown counts, so an older one cannot cut a reload short
+            idle["timer"].cancel()
+        idle["timer"] = threading.Timer(seconds, lambda: loop.call_soon_threadsafe(maybe_stop))
         idle["timer"].start()
 
     def on_install():                    # the update swaps files once this process has exited
@@ -131,6 +134,7 @@ def main():
         on_idle()                        # the open window reconnects within seconds; if it was closed, stop again
     elif not args.no_window:
         threading.Timer(0.5, open_window, (url, args.profile)).start()
+        on_idle(START_SECONDS)           # if the window never connects (failed to open, closed while loading), stop anyway
     try:
         loop.run_until_complete(server.run(stop))
     except KeyboardInterrupt:
